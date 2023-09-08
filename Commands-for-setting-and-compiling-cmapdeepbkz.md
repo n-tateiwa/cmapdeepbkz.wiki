@@ -1,3 +1,5 @@
+## build
+
 ```sh
 # download cmapdeepbkz
 git clone https://github.com/nariaki3551/cmapdeepbkz.git
@@ -47,4 +49,16 @@ mkdir build
 cd build
 $CMAKE .. -DCMAKE_CXX_COMPILER=mpicxx -DBOOST_DIR=$CMAP_DEEPBKZ_ROOT/usr/source/boost_1_75_0
 make -j 4
+```
+
+## test
+
+```sh
+# shared memory version
+./bin/fcmapdeepbkz settings/test.set storage/sample_mats/dim80.txt -sth 4
+./bin/fcmapdeepbkz settings/test.set storage/sample_mats/dim100.txt -sth 4
+
+# distributed memory version
+mpirun -n 4 ./bin/paracmapdeepbkz settings/test.set storage/sample_mats/dim80.txt
+mpirun -n 4 ./bin/paracmapdeepbkz settings/test.set storage/sample_mats/dim100.txt
 ```
