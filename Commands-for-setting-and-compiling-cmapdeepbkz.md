@@ -28,6 +28,9 @@ cd ntl-11.5.1/src
 make -j 4
 make install
 
+# set CMAKE
+CMAKE=$( [ -f "$CMAP_DEEPBKZ_ROOT/usr/bin/cmake" ] && echo "$CMAP_DEEPBKZ_ROOT/usr/bin/cmake" || echo "cmake" )
+
 # install Eigen (version 3.4.0)
 cd $CMAP_DEEPBKZ_ROOT/usr/source/
 wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
@@ -35,13 +38,13 @@ tar -xf eigen-3.4.0.tar.gz
 cd eigen-3.4.0
 mkdir build
 cd build
-$CMAP_DEEPBKZ_ROOT/usr/bin/cmake .. -DCMAKE_INSTALL_PREFIX=$CMAP_DEEPBKZ_ROOT/usr
+$CMAKE .. -DCMAKE_INSTALL_PREFIX=$CMAP_DEEPBKZ_ROOT/usr
 make install
 
 # make cmaplap
 cd $CMAP_DEEPBKZ_ROOT
 mkdir build
 cd build
-$CMAP_DEEPBKZ_ROOT/usr/bin/cmake .. -DCMAKE_CXX_COMPILER=mpicxx -DBOOST_DIR=$CMAP_DEEPBKZ_ROOT/usr/source/boost_1_75_0
+$CMAKE .. -DCMAKE_CXX_COMPILER=mpicxx -DBOOST_DIR=$CMAP_DEEPBKZ_ROOT/usr/source/boost_1_75_0
 make -j 4
 ```
